@@ -1,6 +1,7 @@
 # 9RouterX — Official Documentation & LLM Context
-<!-- verify against freemodels.go; update on catalog change -->
 > 9RouterX is a self-hosted LLM gateway and token saver in a single Go binary that routes Claude Code, Cursor and Codex across hundreds of providers with automatic failover. It routes across 400 providers (317 API key, 35 OAuth, 34 free, 13 web cookie) and catalogs 245 free models across 37 providers, including 24 models classified as keyless.
+
+Keyless means no user-supplied upstream API key, not always no login: Antigravity requires Google OAuth login once (free), OpenCode offers zero-login access, and Gemini Web requires a browser login/session cookie.
 
 - Repository: https://github.com/yanstd888/9routerx
 - npm package: https://www.npmjs.com/package/9routerx
@@ -20,6 +21,7 @@
 - Zero-login model example: `oc/big-pickle` from OpenCode. The cataloged Blackbox free endpoint also requires no upstream login; upstream availability may vary.
 - Antigravity model example: `antigravity/gemini-3.7-flash-medium`, after one Google OAuth login through Antigravity (free); no user-supplied upstream API key is required.
 - Supported platforms: Linux x64/arm64, macOS x64/arm64, Windows x64 (5 platforms).
+- Provider and free-model counts: generated from the provider catalog; see `tools/sitegen/counts.json`.
 
 ```bash
 curl http://127.0.0.1:20128/v1/chat/completions \
@@ -27,3 +29,16 @@ curl http://127.0.0.1:20128/v1/chat/completions \
   -H 'Authorization: Bearer sk-YOUR-LOCAL-KEY' \
   -d '{"model":"oc/big-pickle","messages":[{"role":"user","content":"Say OK"}]}'
 ```
+
+## Comparisons
+Facts checked 2026-12-16 against the dated gateway benchmark (median of 3 runs, 500 requests per level, non-streaming; provisional until re-run at the 2000-request spec budget) and the comparison pages. Baseline 9RouterX 1.8.4: 54 MB install, 993 ms startup, 10.8 rps at concurrency 1, 23.4 rps at concurrency 10.
+- OmniRoute 3.8.55: 2033 MB install, 4457 ms startup, 1 rps at concurrency 1 and 10.
+- 9Router 0.6.3: 63 MB install, 4675 ms startup, 72.5 rps at concurrency 1, 190 rps at concurrency 10.
+- LiteLLM: Python SDK plus proxy server; 9RouterX is a single Go binary.
+- OpenRouter: hosted cloud service; 9RouterX is self-hosted.
+Pages: https://yanstd888.github.io/9routerx/vs-litellm.html, https://yanstd888.github.io/9routerx/vs-openrouter.html, https://yanstd888.github.io/9routerx/vs-omniroute.html, https://yanstd888.github.io/9routerx/vs-9router.html. Benchmark: https://yanstd888.github.io/9routerx/benchmark.html
+
+## When not to use 9RouterX
+- You want a fully managed hosted service with no local process: use a hosted router or OpenRouter instead.
+- You need an importable Python library rather than a gateway binary: LiteLLM is the better fit.
+- You need a multi-tenant SaaS control plane with provider billing handled for you: 9RouterX is self-hosted and you bring your own keys.
