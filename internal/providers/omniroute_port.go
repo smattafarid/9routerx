@@ -2043,7 +2043,6 @@ var OmniRouteProviderModels = map[string][]string{
 	"bilibili-index-translate": {"Index-Translate-35B-A3B", "Index-Translate-9B", "Index-Translate-2B"},
 	"blackbox-web-lane":        {"gpt-4-turbo", "gpt-4", "gpt-3.5-turbo", "claude-3-opus", "claude-3-sonnet", "gemini-pro"},
 	"bb-web":                   {"gpt-4-turbo", "gpt-4", "gpt-3.5-turbo", "claude-3-opus", "claude-3-sonnet", "gemini-pro"},
-	"chatgpt-web":              {"gpt-6", "gpt-6-thinking", "gpt-6-pro", "gpt-5-6", "gpt-5-6-thinking", "gpt-5-6-pro", "gpt-5.6-luna-free", "gpt-5.6-luna-free-thinking", "gpt-5-5-instant", "gpt-5-5-thinking", "gpt-5-5-pro"},
 	"chatgpt-web-codex":        {"luna", "think", "instant", "medium", "high", "extra-high", "pro"},
 	"cgpt-codex":               {"luna", "think", "instant", "medium", "high", "extra-high", "pro"},
 	"cloudflare-playground":    {"zai-org/glm-5.2", "moonshotai/kimi-k2.7-code", "moonshotai/kimi-k2.6", "deepseek-ai/deepseek-v4-pro-0813", "deepseek-ai/deepseek-v4-flash-0731", "zai-org/glm-4.7-flash", "openai/gpt-oss-120b", "openai/gpt-oss-20b", "meta-llama/llama-3.3-70b-instruct-fp8-fast", "meta/llama-3.1-8b-instruct-fp8", "meta/llama-4-scout-17b-16e-instruct", "nvidia/nemotron-3-120b-a12b", "qwen/qwen2.5-coder-32b-instruct", "qwen/qwen3-30b-a3b-fp8", "qwen/qwq-32b", "deepseek-ai/deepseek-r1-distill-qwen-32b", "google/gemma-4-26b-a4b-it", "mistralai/mistral-small-3.1-24b-instruct", "ibm-granite/granite-4.0-h-micro", "aisingapore/gemma-sea-lion-v4-27b-it"},
