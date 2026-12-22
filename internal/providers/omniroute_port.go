@@ -395,7 +395,7 @@ var OmniRouteProviderRegistry = map[string]ProviderMeta{
 		Icon:         "auto_awesome",
 		ServiceKinds: []string{"llm"},
 		Website:      "https://chatgpt.com",
-		AuthHint:     "Paste Playwright-compatible storage-state JSON exported from a logged-in chatgpt.com browser context. Cookie headers and individual token values are not accepted.",
+		AuthHint:     "Paste the __Secure-next-auth.session-token cookie value or a browser accessToken from a logged-in chatgpt.com session; a value starting with 'ey' is sent as a Bearer token, anything else as the session cookie.",
 	},
 	"chatgpt-web-codex": {
 		ID:           "chatgpt-web-codex",
