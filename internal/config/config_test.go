@@ -413,8 +413,10 @@ func TestValidateRejectsBadPort(t *testing.T) {
 		{"65535", true},
 		{"notaport", false},
 		{"99999", false},
-		{"0", false},
-		{"-1", false},
+		// 0 is treated as unset (LoadConfigFromViper falls back to DefaultPort),
+		// so it must validate rather than be rejected.
+		{"0", true},
+		{"-1", true},
 	}
 	for _, tc := range cases {
 		t.Run("PORT="+tc.raw, func(t *testing.T) {

@@ -408,7 +408,11 @@ func (c *Config) Validate() error {
 		if err != nil {
 			return fmt.Errorf("invalid PORT %q: must be a number between 1 and 65535 — unset PORT (or remove it from .env) to use the default %d", raw, DefaultPort)
 		}
-		if port < 1 || port > 65535 {
+		// Treat any value <= 0 as unset: LoadConfigFromViper already falls
+		// back to DefaultPort for port <= 0, so rejecting it here would
+		// contradict the loader and break operators whose environment carries
+		// PORT=0 (a common default in container images).
+		if port > 0 && (port < 1 || port > 65535) {
 			return fmt.Errorf("invalid PORT %d: must be between 1 and 65535 — unset PORT (or remove it from .env) to use the default %d", port, DefaultPort)
 		}
 	}

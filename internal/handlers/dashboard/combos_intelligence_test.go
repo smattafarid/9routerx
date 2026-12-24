@@ -10,13 +10,15 @@ import (
 
 // rankedClaudeLadder is the strongest-first order the `cc` catalog must
 // produce: only the models the intelligence table knows, sorted by rank.
-// cc/claude-haiku-4-5-20251001 is absent from the table, so it is left out.
+// cc/claude-haiku-4-5-20251001 is ranked in the intelligence table, so it
+// appears after the sonnet rung (its rank is weaker than sonnet-5).
 var rankedClaudeLadder = []string{
 	"cc/claude-opus-5-5",
 	"cc/claude-fable-5-1",
 	"cc/claude-fable-5",
 	"cc/claude-opus-5",
 	"cc/claude-sonnet-5",
+	"cc/claude-haiku-4-5-20251001",
 }
 
 func autoIntelligenceModels(t *testing.T, body []byte) []string {
