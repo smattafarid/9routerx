@@ -305,9 +305,10 @@ func foregroundOrBackground(cCtx *cli.Context) error {
 	if cCtx.Bool("service-process") {
 		return runServer(cCtx)
 	}
-	// On a terminal, bare `9routerx` offers the interface picker; without one
-	// (service unit, container, pipe) it boots the server as before.
-	if stdinIsTerminal() {
+	// Bare `9routerx` starts the gateway in the foreground, so the operator
+	// does not have to pick from the interactive menu. Set 9ROUTERX_MENU=1 to
+	// restore the old interactive picker.
+	if stdinIsTerminal() && os.Getenv("9ROUTERX_MENU") == "1" {
 		return runMenu(cCtx)
 	}
 	return runServer(cCtx)
